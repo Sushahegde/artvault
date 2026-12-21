@@ -6,6 +6,8 @@ services:
     name: artvault-api
     runtime: docker
     plan: free
+    # Same region as the Neon database (AWS ap-southeast-1), and close to visitors in India.
+    region: singapore
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/tags
     envVars:
