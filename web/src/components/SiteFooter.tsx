@@ -12,7 +12,7 @@ export default function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5 py-8 text-sm text-graphite">
         <p>Sketches by Susha Hegde. All artwork © the artist.</p>
         <p className="flex gap-5">
-          <a href="https://instagram.com/susha__hegde" className="hover:text-ink" rel="noopener noreferrer" target="_blank">
+          <a href="https://instagram.com/studio.sushiee" className="hover:text-ink" rel="noopener noreferrer" target="_blank">
             Instagram
           </a>
           <Link href="/admin/login" className="hover:text-ink">
