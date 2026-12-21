@@ -13,7 +13,7 @@ export default function HomePage() {
 
   useEffect(() => {
     api
-      .listArtworks({ featured: true, size: 6 })
+      .listArtworks({ featured: true, size: 12 })
       .then((page) => setFeatured(page.items))
       .catch((e: ApiError) => setError(e.message));
   }, []);

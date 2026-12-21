@@ -2,6 +2,10 @@
 
 Run from the project root:  python3 -I uploads-import/gen_seed.py
 Each image must exist at web/public/sketches/<slug-of-title>.jpg.
+
+V2 has already run on the production database (Neon). Regenerating it changes its checksum, and Flyway
+then refuses to start the API. For changes after launch, write a new migration (V5, V6...) instead.
+This script only runs with --force, for a database you are about to wipe.
 """
 import pathlib
 import re
@@ -32,6 +36,9 @@ def slug(title):
 def q(s):
     return "'" + s.replace("'", "''") + "'"
 
+
+if "--force" not in sys.argv:
+    sys.exit(__doc__)
 
 rows = [l.rstrip("\n").split("\t") for l in MANIFEST.open() if l.strip() and not l.startswith("#")]
 titles = [r[1] for r in rows]
