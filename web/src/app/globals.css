@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+  ArtVault palette: a sketchbook.
+  paper  — cool blue-grey sketchbook paper (page background)
+  sheet  — a clean sheet laid on top (forms, panels)
+  ink    — indigo drawing ink (text)
+  graphite — pencil grey (secondary text)
+  rule   — faint ruled line (borders)
+  ultra  — ultramarine (actions, links)
+  nonphoto — "non-photo blue" pencil artists use for underdrawing (the one decorative motif)
+*/
+@theme {
+  --color-paper: #eef1f3;
+  --color-sheet: #fbfcfc;
+  --color-ink: #1c2340;
+  --color-graphite: #5b6474;
+  --color-rule: #d2d8de;
+  --color-ultra: #2f3fd0;
+  --color-ultra-dark: #2231a8;
+  --color-nonphoto: #9fd8ea;
+  --color-danger: #a8261d;
+  --color-ok: #1f6b46;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ultra);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-nonphoto);
+  }
+}
+
+/* Construction lines behind the home headline, like an artist's underdrawing. */
+.underdrawing {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-nonphoto) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-nonphoto) 70%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .draw-in {
+    animation: draw-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes draw-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}

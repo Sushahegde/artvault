@@ -1,0 +1,11 @@
+target/
+uploads/
+.git/
+.idea/
+.vscode/
+*.md
+.env
+web/
+uploads-import/
+logs/
+node_modules/

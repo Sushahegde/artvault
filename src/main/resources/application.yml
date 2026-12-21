@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: artvault
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/artvault}
+    username: ${DATABASE_USERNAME:artvault}
+    password: ${DATABASE_PASSWORD:artvault}
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match the tables.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 20
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  port: ${PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# ---- ArtVault settings (override any of these with environment variables) ----
+artvault:
+  security:
+    # Dev-only default. In production set JWT_SECRET to a random string of 32+ characters.
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    jwt-expiry-hours: ${JWT_EXPIRY_HOURS:8}
+  admin:
+    # The admin account is created on startup if it doesn't exist yet.
+    email: ${ADMIN_EMAIL:admin@artvault.local}
+    password: ${ADMIN_PASSWORD:admin12345}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  storage:
+    # "local" saves images to ./uploads (dev). "cloudinary" uploads to Cloudinary (production).
+    provider: ${STORAGE_PROVIDER:local}
+    local:
+      directory: ${LOCAL_UPLOAD_DIR:uploads}
+      public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+    cloudinary:
+      cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+      api-key: ${CLOUDINARY_API_KEY:}
+      api-secret: ${CLOUDINARY_API_SECRET:}
+      folder: ${CLOUDINARY_FOLDER:artvault}
