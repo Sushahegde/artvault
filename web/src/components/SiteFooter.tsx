@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// The admin studio has no public link: the artist opens /admin/login from a bookmark.
 export default function SiteFooter() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
@@ -15,9 +15,6 @@ export default function SiteFooter() {
           <a href="https://instagram.com/studio.sushiee" className="hover:text-ink" rel="noopener noreferrer" target="_blank">
             Instagram
           </a>
-          <Link href="/admin/login" className="hover:text-ink">
-            Artist login
-          </Link>
         </p>
       </div>
     </footer>
